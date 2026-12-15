@@ -33,6 +33,10 @@ if [ -n "${FILE_ENV}" ]; then
   source "${FILE_ENV}"
 fi
 
+# Some BGL build profiles use BGL_CONFIG while the shared CI driver
+# reads BITCOIN_CONFIG. Preserve either spelling without losing sanitizer flags.
+export BITCOIN_CONFIG="${BITCOIN_CONFIG:-${BGL_CONFIG:-}}"
+
 echo "Fallback to default values in env (if not yet set)"
 # The number of parallel jobs to pass down to make and test_runner.py
 export MAKEJOBS=${MAKEJOBS:--j4}
